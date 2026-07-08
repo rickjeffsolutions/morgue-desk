@@ -1,0 +1,193 @@
+# morgue-desk .gitignore
+# started this file properly after the THIRD time someone committed a .DS_Store
+# jfc — 2025-11-03, still finding them, see cleanup commit a4f8c91
+
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+*.mo
+*.pot
+# mypy — Theo refuses to run this but it keeps generating files anyway
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# =====================
+# Node / JS
+# =====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.next/
+.nuxt/
+dist/
+.cache/
+.parcel-cache/
+.vite/
+# TODO: figure out why pnpm generates two lock files sometimes (ask Simone, she set this up)
+pnpm-lock.yaml.bak
+
+# =====================
+# Rust
+# =====================
+target/
+Cargo.lock
+# ^ wait no — keep Cargo.lock for binaries, remove for libraries. this is a binary. leaving it.
+# correction: actually uncommenting below for the chain-of-custody CLI tool
+# Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# =====================
+# Go
+# =====================
+*.exe
+*.exe~
+*.test
+*.out
+go.sum.bak
+vendor/
+# кто-то закоммитил vendor/ в январе и я до сих пор злюсь
+bin/
+pkg/
+
+# =====================
+# macOS — the whole reason this file needed to exist sooner
+# =====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+# seriously we had SEVENTEEN of these. seventeen. in prod branch.
+# grep -r .DS_Store --include="*.DS_Store" . | wc -l => 17 as of 2025-10-28
+# TODO: write a pre-commit hook so this never happens again (JIRA-1140)
+**/.DS_Store
+
+# =====================
+# editors / IDEs
+# =====================
+.vscode/
+# ^ except settings.json for launch configs — but nobody agrees on this so leaving it out
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+# جديد — أضفت هذا بعد ما محمد فتح الملف بـ vim بالغلط
+Session.vim
+.vim/
+
+# =====================
+# secrets / env — PLEASE for the love of god
+# =====================
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.json
+config/local.py
+config/prod.py
+# النسخة المحلية من الإعدادات — لا تُرفع أبدًا
+*.local.json
+*.secret
+credentials/
+private_keys/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# =====================
+# morgue-desk specific
+# =====================
+# chain of custody export staging area — these are real case files, do NOT commit
+exports/staging/
+exports/tmp/
+case_attachments/local/
+reports/draft/
+# the audit log backfill scripts Petra wrote — they have hardcoded paths to her machine
+scripts/backfill_*
+# specimen intake temp files
+intake/tmp/
+intake/*.lock
+# HIPAA-adjacent stuff, see compliance/README (TODO: write compliance/README — CR-2291)
+phi_exports/
+phi_tmp/
+*.phi.json
+
+# =====================
+# misc build junk
+# =====================
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+*.sqlite
+*.db
+# not *.db — we actually version the test fixture db. ugh.
+!fixtures/test.db
+*.bak
+tmp/
+temp/
+.tmp/
+
+# =====================
+# docker
+# =====================
+.dockerignore.local
+docker-compose.override.yml
+# Reza keeps putting his personal override here and then wondering why CI breaks
+docker-compose.local.yml

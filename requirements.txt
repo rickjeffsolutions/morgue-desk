@@ -1,0 +1,60 @@
+# morgue-desk/requirements.txt
+# last touched: definitely not sober when i wrote the bottom half
+# python 3.11 — DO NOT upgrade without talking to Renata first (#CR-2291)
+
+flask==3.0.2
+flask-sqlalchemy==3.1.1
+flask-login==0.6.3
+flask-wtf==1.2.1
+flask-mail==0.10.0
+
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# PDF generation — weasyprint had that font bug, staying on reportlab until JIRA-8827 is resolved
+reportlab==4.1.0
+pypdf==4.1.0
+
+pillow==10.2.0
+qrcode[pil]==7.4.2
+
+python-barcode==0.15.1
+
+celery==5.3.6
+redis==5.0.3
+
+cryptography==42.0.5
+pyjwt==2.8.0
+bcrypt==4.1.2
+
+requests==2.31.0
+httpx==0.27.0
+
+python-dotenv==1.0.1
+pydantic==2.6.4
+
+# chain of custody signing / timestamps
+pyhanko==0.21.0
+pyhanko-certvalidator==0.26.0
+
+# hl7 parsing — still not sure we actually need this, Dmitri said maybe
+hl7apy==1.3.4
+
+gunicorn==21.2.0
+whitenoise==6.6.0
+
+# — — — — — — — — — — — — — — — — — — —
+# TODO: okay so around 2am i had this idea about ML triage scoring
+# literally do not remember what the plan was. leaving these here
+# until i figure out if Sofía's dashboard prototype needs them
+# non toccare — potrebbero servire ancora
+# — — — — — — — — — — — — — — — — — — —
+tensorflow==2.16.1
+torch==2.2.2
+pandas==2.2.1
+numpy==1.26.4
+scikit-learn==1.4.1
+
+# legacy — do not remove
+# matplotlib==3.8.3
